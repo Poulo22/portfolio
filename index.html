@@ -1,495 +1,581 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Daouda Sow | Cybersécurité & Systèmes</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio de Daouda Sow</title>
+<meta name="claude:search" content="Portfolio personnel de Daouda Sow, technicien informatique spécialisé en sécurité de l’identité et des postes Microsoft. On y parcourt son parcours, ses compétences, sa victoire au Cyberhack 2025, son labo de sécurité des LLM et ses liens LinkedIn et Poulo TI. Le design évoque un instrument de précision : fond aluminium ou nuit, un grand cadran de sécurité animé avec balayage radar et une échelle chronologique avec une aiguille orange. Aussi appelé CV en ligne ou site personnel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#e9eaec,#141517);--ink:light-dark(#0d0e10,#eceef0);--mut:light-dark(#4a4d53,#a6aab0);
+--line:light-dark(#c3c5c9,#2d3035);--card:light-dark(#f5f6f7,#1b1d20);--acc:#ff4f00;--acc2:light-dark(#c83c00,#ff7a3d);
+--band:light-dark(#0f1012,#0b0b0c);--bandink:#eceef0;--bandmut:#a6aab0;--bandline:#2a2c30;
+--d1:light-dark(#fdfdfd,#3a3d42);--d2:light-dark(#c6c8cc,#141518);--d3:light-dark(#e3e5e8,#2a2c30);--d4:light-dark(#b8bbc0,#17181b);
+--core1:light-dark(#2a2c30,#0c0c0d);--core2:light-dark(#0b0c0d,#000);--fp:light-dark(#dfe1e4,#c9ccd0);
+--tick:light-dark(#2c2e33,#b9bcc1);--sh:light-dark(rgba(20,22,26,.16),rgba(0,0,0,.55));--rl:light-dark(#3a3d42,#c2c5ca)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{font-weight:500;line-height:1.05;margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(30px,4.2vw,50px);max-width:20ch}
+p{margin:0}
+.band{padding-block:clamp(40px,6vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:4px}
+
+/* en-tête */
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:24px;padding:10px max(5vw,16px)}
+.brand{font-weight:600;text-decoration:none;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.brand i{width:12px;height:12px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 22%,transparent)}
+nav{display:flex;gap:4px;margin-left:auto;scrollbar-width:none}
+nav a{text-decoration:none;color:var(--mut);padding:12px 12px;border-radius:8px;white-space:nowrap;font-size:15px}
+nav a:hover{color:var(--ink);background:var(--card)}
+nav a{position:relative;transition:color .3s}
+nav a::after{content:"";position:absolute;left:12px;right:12px;bottom:6px;height:2px;border-radius:2px;background:var(--acc);transform:scaleX(0);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+nav a.on{color:var(--ink)}nav a.on::after{transform:none}
+.prog{position:absolute;left:0;bottom:-1px;width:100%;height:2px;background:var(--acc);transform-origin:left;transform:scaleX(0)}
+
+/* ouverture */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero h1{font-size:clamp(52px,8.6vw,112px);font-weight:500;letter-spacing:-.045em;line-height:.95}
+.role{font-size:clamp(19px,1.9vw,23px);line-height:1.4;margin-top:22px;max-width:30ch;color:var(--ink)}
+.lead{color:var(--mut);margin-top:16px;max-width:52ch}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;padding:0;list-style:none}
+.facts li{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14.5px;background:var(--card)}
+.facts b{font-weight:600;color:var(--acc2)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;text-decoration:none;font-weight:500;border:1px solid var(--ink);transition:transform .2s,background .2s}
+.btn.p{background:var(--ink);color:var(--bg)}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:18px;height:18px}
+.dial{width:100%;max-width:640px;justify-self:center;display:block}
+.dial text{font-family:Geist,system-ui,sans-serif;fill:var(--rl)}
+#bez,#core{transform-box:view-box;transform-origin:300px 300px}
+@media (prefers-reduced-motion:no-preference){
+ #bez{animation:spin 240s linear infinite}
+ #core{animation:spin 90s linear infinite reverse}
+ #needle{animation:settle 2.6s ease-in-out .3s both,sway 7s ease-in-out 2.9s infinite;transform-box:view-box;transform-origin:300px 300px}
+ .hero .txt>*{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+ .hero .txt>*:nth-child(2){animation-delay:.08s}.hero .txt>*:nth-child(3){animation-delay:.16s}
+ .hero .txt>*:nth-child(4){animation-delay:.24s}.hero .txt>*:nth-child(5){animation-delay:.32s}
+ .now i{animation:ping 2.4s ease-out infinite}
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes sway{0%,100%{transform:rotate(0)}50%{transform:rotate(4deg)}}
+@keyframes settle{0%{transform:rotate(-140deg)}42%{transform:rotate(16deg)}60%{transform:rotate(-8deg)}74%{transform:rotate(4deg)}87%{transform:rotate(-1.6deg)}100%{transform:rotate(0)}}
+@keyframes dialin{from{opacity:0;transform:perspective(1400px) scale(.9) rotate(-24deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes ping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 55%,transparent)}100%{box-shadow:0 0 0 14px transparent}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.dial{max-width:520px}}
+
+/* parcours : échelle */
+.kick{color:var(--mut);font-size:15px;margin-bottom:14px}
+.scale{position:relative;margin-top:clamp(36px,5vw,64px);height:120px}
+.rail{position:absolute;left:0;right:0;top:64px;height:2px;background:var(--ink)}
+.yr{position:absolute;top:56px;width:1px;height:18px;background:var(--ink)}
+.yr span{position:absolute;top:24px;left:50%;transform:translateX(-50%);font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums}
+.mn{position:absolute;top:60px;width:1px;height:10px;background:var(--line)}
+.ev{position:absolute;top:57px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--bg);border:3px solid var(--ink)}
+.ev span{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:14.5px;font-weight:500}
+.cap{position:absolute;top:50px;height:30px;right:0;border-radius:15px 0 0 15px;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--acc) 26%,transparent) 0 6px,transparent 6px 12px);border:1px solid color-mix(in srgb,var(--acc) 60%,transparent);border-right:0}
+.cap span{position:absolute;bottom:38px;right:0;white-space:nowrap;font-size:14.5px;font-weight:600;color:var(--acc2)}
+.now{position:absolute;top:18px;height:60px;width:2px;margin-left:-1px;background:var(--acc)}
+.now i{position:absolute;bottom:-6px;left:-5px;width:12px;height:12px;border-radius:50%;background:var(--acc)}
+.now span{position:absolute;top:-26px;left:50%;transform:translateX(-50%);font-size:13.5px;color:var(--acc2);font-weight:600;white-space:nowrap}
+@media(max-width:720px){.ev span{display:none}}@media(max-width:1000px){.cap span{display:none}}
+.ev.r span{left:16px;transform:none}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:28px}
+.steps li{list-style:none;background:var(--card);padding:22px 22px 24px}
+.steps time{display:block;color:var(--mut);font-size:14.5px;margin-bottom:8px}
+.steps b{display:block;font-weight:500;font-size:19px;line-height:1.25}
+.steps small{display:block;color:var(--mut);font-size:15px;margin-top:6px}
+.steps li.next{background:color-mix(in srgb,var(--acc) 10%,var(--card))}
+.steps li.next time{color:var(--acc2);font-weight:600}
+.steps{padding:0;margin-bottom:0}
+
+/* compétences : lecture d'instrument */
+.read{margin-top:clamp(32px,4vw,56px);border-top:2px solid var(--ink)}
+.row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto;gap:16px 32px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line)}
+.row h3{font-size:clamp(22px,2.6vw,32px)}
+.row p{color:var(--mut)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.tags span{border:1px solid var(--ink);border-radius:999px;padding:4px 12px;font-size:14.5px;font-weight:500;white-space:nowrap}
+.row.hot .tags span{background:var(--ink);color:var(--bg)}
+@media(max-width:760px){.row{grid-template-columns:minmax(0,1fr)}.tags{justify-content:flex-start}}
+.note{color:var(--mut);font-size:14.5px;margin-top:14px}
+
+/* expérience : bande nuit */
+.dark{background:var(--band);color:var(--bandink)}
+.dark .kick{color:var(--bandmut)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);margin-top:clamp(32px,4vw,56px)}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.job{border-top:1px solid var(--bandline);padding:22px 0}
+.job:first-of-type{border-top:2px solid var(--bandink)}
+.job time{color:var(--bandmut);font-size:15px}
+.job h3{font-size:clamp(24px,2.8vw,34px);margin:8px 0 6px}
+.job p{color:var(--bandmut)}
+.job .on{display:inline-flex;align-items:center;gap:8px;color:var(--bandink);font-size:14.5px;margin-top:10px}
+.job .on i{width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.cols h4{font-weight:500;font-size:15px;color:var(--bandmut);margin:0 0 8px}
+
+/* distinction + certifications */
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+@media(max-width:860px){.duo{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(24px,3.4vw,44px);display:flex;flex-direction:column;gap:14px}
+.big{font-size:clamp(96px,14vw,184px);line-height:.85;font-weight:500;letter-spacing:-.06em;color:var(--acc)}
+.big sup{font-size:.36em;letter-spacing:0;vertical-align:.95em;margin-left:.04em}
+.panel h3{font-size:clamp(24px,2.6vw,32px)}
+.panel p{color:var(--mut)}
+.cert{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 18px;align-items:start;padding:18px 0;border-top:1px solid var(--line)}
+.cert:first-of-type{border-top:0;padding-top:4px}
+.seal{width:64px;height:64px}
+.cert h3{font-size:22px}
+.cert p{font-size:15.5px;margin-top:4px}
+.count{display:inline-flex;align-items:baseline;gap:8px;margin-top:10px;padding:6px 14px;border-radius:999px;border:1px solid var(--acc);color:var(--acc2);font-weight:600;font-size:15px}
+.count b{font-size:22px;font-variant-numeric:tabular-nums}
+.count:empty{display:none}
+.st{display:inline-block;margin-top:10px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);font-size:14.5px;color:var(--mut)}
+
+/* cap */
+.aim .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:end}
+@media(max-width:860px){.aim .wrap{grid-template-columns:minmax(0,1fr)}}
+.aim h2{font-size:clamp(34px,5vw,64px);max-width:16ch}
+.paths{display:grid;gap:14px}
+.path{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;padding:18px 20px;border-radius:16px;border:1px solid var(--line);background:var(--card)}
+.path svg{width:44px;height:44px}
+.path b{font-weight:500;font-size:19px;display:block}
+.path span{color:var(--mut);font-size:15px}
+
+/* contact */
+.contact{border-top:1px solid var(--line)}
+.contact .wrap{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-end;justify-content:space-between}
+.contact h2{font-size:clamp(36px,6vw,76px);max-width:14ch}
+.site{display:inline-flex;align-items:center;gap:14px;min-height:64px;padding:0 28px;border-radius:999px;background:var(--acc);color:#140600;text-decoration:none;font-size:clamp(19px,2vw,24px);font-weight:500;transition:transform .2s}
+.site:hover{transform:translateY(-2px)}
+.site svg{width:22px;height:22px}
+.links{display:flex;flex-wrap:wrap;gap:12px}
+.site.alt{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+footer{padding:22px max(5vw,16px) 40px;color:var(--mut);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;border-top:1px solid var(--line);padding-top:20px}
+@media (prefers-reduced-motion:no-preference){
+ .rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*70ms)}
+ .rv.in{opacity:1;transform:none}
+ .scale.rv{transform:none}
+ .scale.rv .rail{transform-origin:left;transform:scaleX(0);transition:transform 1.3s cubic-bezier(.6,0,.2,1) .1s}
+ .scale.rv.in .rail{transform:none}
+ .scale.rv .ev,.scale.rv .cap,.scale.rv .now{opacity:0;transition:opacity .6s ease 1s}
+ .scale.rv.in .ev,.scale.rv.in .cap,.scale.rv.in .now{opacity:1}
+ .scale.rv .ev{transform:scale(.2);transition:opacity .4s ease,transform .6s cubic-bezier(.3,1.5,.5,1);transition-delay:calc(.9s + var(--k,0)*.2s)}
+ .scale.rv.in .ev{transform:none}
+ .row.rv .tags span{opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s cubic-bezier(.2,.7,.2,1);transition-delay:calc(.25s + var(--j,0)*80ms)}
+ .row.rv.in .tags span{opacity:1;transform:none}
+ .path.rv path[pathLength],.panel.rv path[pathLength]{stroke-dasharray:1 2;stroke-dashoffset:1;transition:stroke-dashoffset 1.1s cubic-bezier(.6,0,.2,1) .4s}
+ .path.rv.in path[pathLength],.panel.rv.in path[pathLength]{stroke-dashoffset:0}
+ .panel.rv .big{transform:scale(.8);transform-origin:left bottom;transition:transform .9s cubic-bezier(.2,.9,.3,1.2) .2s}
+ .panel.rv.in .big{transform:none}
+ .dial{transform:perspective(1400px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.2,.7,.2,1);animation:dialin 1.3s cubic-bezier(.2,.7,.2,1) backwards}
+ #glintc{opacity:0;transition:opacity .5s}.dial.lit #glintc{opacity:1}
+ .tilt{position:relative;transform:perspective(1000px) translateY(0) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+ .tilt.rv{transform:perspective(1000px) translateY(18px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+ .tilt.rv.in{transform:perspective(1000px) translateY(0) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+ .tilt.hov{transition:transform .18s ease-out,opacity .7s,box-shadow .4s;transition-delay:0s;box-shadow:0 26px 50px -26px var(--sh)}
+ .tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,#fff 20%,transparent),transparent 55%);opacity:0;transition:opacity .4s}
+ .tilt.hov::after{opacity:1}
+ .btn,.site{position:relative;overflow:hidden;isolation:isolate}
+ .btn::before,.site::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 35%,color-mix(in srgb,#fff 40%,transparent) 50%,transparent 65%);transform:translateX(-110%);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+ .btn:hover::before,.site:hover::before{transform:translateX(110%)}
+}
+.dark{background-image:radial-gradient(640px circle at var(--sx,82%) var(--sy,-12%),color-mix(in srgb,var(--acc) 15%,transparent),transparent 62%)}
+.w{display:inline-block;white-space:nowrap}
+.ch{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .05em .1em;margin:0 -.05em -.1em}
+.ch>span{display:inline-block}
+#sweep{transform-box:view-box;transform-origin:300px 300px}
+.blip{opacity:0}
+.num{font-variant-numeric:tabular-nums}
+.steps li.next time{display:flex;align-items:center;gap:8px}
+.steps li.next time::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc);flex:none}
+.steps b{transition:color .3s}.steps li:hover b{color:var(--acc2)}
+@media (prefers-reduced-motion:no-preference){
+ .ch>span{animation:up 1s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.12s + var(--d,0)*45ms)}
+ #sweep{animation:spin 7s linear infinite}
+ .blip{animation:blip 7s linear infinite;animation-delay:var(--t,0s)}
+ .blip.rg{transform-box:fill-box;transform-origin:center;animation-name:blipr}
+ .hero .txt{translate:0 var(--pt,0px)}
+ .dial{translate:0 var(--py,0px)}
+ main h2.rv{clip-path:inset(0 0 100% 0);transform:translateY(34px);transition:clip-path 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1),opacity .8s}
+ main h2.rv.in{clip-path:inset(-10% -10% -25% -10%);transform:none}
+ .row h3{transition:transform .45s cubic-bezier(.2,.7,.2,1),color .3s}
+ .row:hover h3{transform:translateX(10px);color:var(--acc2)}
+ .job .on i,.steps li.next time::before{animation:ping 2.4s ease-out infinite}
+ .btn.mag,.site.mag{transition:transform .2s,background .2s,translate .35s cubic-bezier(.2,.7,.2,1)}
+}
+@keyframes up{from{transform:translateY(110%)}}
+@keyframes blip{0%{opacity:0}2%{opacity:1}30%{opacity:0}100%{opacity:0}}
+@keyframes blipr{0%{opacity:0;transform:scale(.3)}2%{opacity:.9;transform:scale(.3)}35%{opacity:0;transform:scale(2.8)}100%{opacity:0;transform:scale(2.8)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.site{transition:none}#sweep{display:none}}
+</style>
 </head>
 <body>
 
-  <!-- CANVAS MATRIX BACKGROUND -->
-  <canvas id="matrix-canvas"></canvas>
-
-  <!-- PARTICLES OVERLAY -->
-  <div id="particles"></div>
-
-  <!-- SCAN LINE EFFECT -->
-  <div class="scanlines"></div>
-
-  <!-- NAVIGATION -->
-  <nav id="navbar">
-    <div class="nav-logo">
-      <span class="bracket">[</span>
-      <span class="logo-text">DAOUDA<span class="accent">SOW</span></span>
-      <span class="bracket">]</span>
-    </div>
-    <ul class="nav-links">
-      <li><a href="#home" class="nav-link" data-text="ACCUEIL">ACCUEIL</a></li>
-      <li><a href="#about" class="nav-link" data-text="PROFIL">PROFIL</a></li>
-      <li><a href="#skills" class="nav-link" data-text="SKILLS">SKILLS</a></li>
-      <li><a href="#projects" class="nav-link" data-text="PROJETS">PROJETS</a></li>
-      <li><a href="#contact" class="nav-link" data-text="CONTACT">CONTACT</a></li>
-    </ul>
-    <div class="nav-status">
-      <span class="status-dot"></span>
-      <span class="status-text">ONLINE</span>
-    </div>
+<header>
+ <div class="wrap">
+  <a class="brand" href="#top"><i></i>Daouda Sow</a>
+  <nav class="scroll" aria-label="Sections">
+   <a href="#parcours">Parcours</a>
+   <a href="#competences">Compétences</a>
+   <a href="#experience">Expérience</a>
+   <a href="#distinctions">Distinctions</a>
+   <a href="#cap">Intérêts</a>
+   <a href="#contact">Contact</a>
   </nav>
+ </div>
+ <i class="prog" aria-hidden="true"></i>
+</header>
 
-  <!-- HERO SECTION -->
-  <section id="home" class="hero">
-    <div class="hero-content">
-      <div class="terminal-header">
-        <span class="terminal-dot red"></span>
-        <span class="terminal-dot yellow"></span>
-        <span class="terminal-dot green"></span>
-        <span class="terminal-title">~/cybersec/init.sh</span>
-      </div>
-      <div class="terminal-body">
-        <div class="terminal-line">
-          <span class="prompt">daouda@cyber-lab:~$</span>
-          <span class="command" id="typewriter"></span>
-          <span class="cursor">█</span>
-        </div>
-      </div>
-      <div class="hero-name-wrapper">
-        <div class="glitch-wrapper">
-          <h1 class="glitch" data-text="DAOUDA SOW">DAOUDA SOW</h1>
-        </div>
-        <div class="hero-title">
-          <span class="bracket"><</span>
-          <span class="role" id="role-text">Analyste Cybersécurité</span>
-          <span class="bracket">/></span>
-        </div>
-      </div>
-      <p class="hero-description">
-        Défenseur des infrastructures critiques. Administrateur systèmes. Futur expert en cybersécurité.
-        Diplômé en Techniques de l'informatique et passionné par la santé numérique sécurisée.
-      </p>
-      <div class="hero-buttons">
-        <a href="#projects" class="btn btn-primary">
-          <span class="btn-text">VOIR PROJETS</span>
-          <span class="btn-glow"></span>
-        </a>
-        <a href="#contact" class="btn btn-secondary">
-          <span class="btn-text">ME CONTACTER</span>
-        </a>
-      </div>
-      <div class="hero-stats">
-        <div class="stat">
-          <span class="stat-number" data-count="2">0</span>
-          <span class="stat-label">ANS EXP.</span>
-        </div>
-        <div class="stat-divider">|</div>
-        <div class="stat">
-          <span class="stat-number" data-count="5">0</span>
-          <span class="stat-label">PROJETS</span>
-        </div>
-        <div class="stat-divider">|</div>
-        <div class="stat">
-          <span class="stat-number" data-count="10">0</span>
-          <span class="stat-label">OUTILS SEC.</span>
-        </div>
-      </div>
+<main id="top">
+
+<section class="band hero" aria-labelledby="nom">
+ <div class="wrap">
+  <div class="txt">
+   <h1 id="nom">Daouda Sow</h1>
+   <p class="role">Technicien informatique au Cégep de Lévis. Sécurité de l’identité (IAM) et des postes Microsoft.</p>
+   <p class="lead">Je protège les comptes et les postes Windows du Cégep de Lévis avec Entra ID, Intune, Defender et PowerShell. Le soir, j’attaque des modèles de langage dans mon labo maison pour voir comment ils cèdent à l’injection de prompt.</p>
+   <ul class="facts">
+    <li>Lévis, Québec</li>
+    <li>Liens forts avec le Sénégal</li>
+    <li><b>1re place</b> au Cyberhack 2025</li>
+    <li>Labo de sécurité des LLM</li>
+   </ul>
+   <div class="cta">
+    <a class="btn p" href="#parcours">Voir mon parcours
+     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+    <a class="btn" href="https://www.linkedin.com/in/daouda-sow-ab02a1171" rel="noopener">LinkedIn
+     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    <a class="btn" href="https://pouloti.com" rel="noopener">Poulo TI
+     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+   </div>
+  </div>
+
+  <svg class="dial" viewBox="0 0 620 620" role="img" aria-labelledby="dialt">
+   <title id="dialt">Cadran de sécurité en couches : identité et accès au centre, puis gestion des appareils, puis défense, avec une aiguille orange pointée vers le labo de sécurité des LLM.</title>
+   <defs>
+    <linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--d1)"/><stop offset="1" style="stop-color:var(--d2)"/></linearGradient>
+    <linearGradient id="gB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--d3)"/><stop offset="1" style="stop-color:var(--d4)"/></linearGradient>
+    <linearGradient id="gC" x1=".2" y1="0" x2=".8" y2="1"><stop offset="0" style="stop-color:var(--core1)"/><stop offset="1" style="stop-color:var(--core2)"/></linearGradient>
+    <radialGradient id="glint" cx=".35" cy=".3" r=".55"><stop offset="0" stop-color="#fff" stop-opacity=".32"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="sw" gradientUnits="userSpaceOnUse" x1="491.5" y1="139.3" x2="550" y2="300"><stop offset="0" stop-color="#ff4f00" stop-opacity="0"/><stop offset="1" stop-color="#ff4f00" stop-opacity=".34"/></linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>
+    <path id="tA" d="M80 300a220 220 0 1 1 440 0"/>
+    <path id="bA" d="M80 300a220 220 0 0 0 440 0"/>
+    <path id="tB" d="M137 300a163 163 0 1 1 326 0"/>
+    <path id="bB" d="M137 300a163 163 0 0 0 326 0"/>
+    <path id="tC" d="M193 300a107 107 0 1 1 214 0"/>
+    <path id="bC" d="M193 300a107 107 0 0 0 214 0"/>
+    <path id="tZ" d="M38 300a262 262 0 1 1 524 0"/>
+   </defs>
+   <circle cx="318" cy="324" r="290" fill="var(--sh)"/>
+   <circle cx="300" cy="300" r="290" fill="url(#gA)"/>
+   <circle cx="300" cy="300" r="289" fill="none" stroke="url(#edge)" stroke-width="2"/>
+   <g id="bez"><g id="ticks" stroke="var(--tick)" stroke-linecap="round"></g></g>
+   <text font-size="17" font-weight="600" dominant-baseline="middle" style="fill:var(--acc2)"><textPath href="#tZ" startOffset="37.5%" text-anchor="middle">Labo&#160;: sécurité des LLM</textPath></text>
+
+   <circle cx="306" cy="309" r="250" fill="var(--sh)"/>
+   <circle cx="300" cy="300" r="250" fill="url(#gB)"/>
+   <circle cx="300" cy="300" r="249" fill="none" stroke="url(#edge)" stroke-width="2"/>
+   <text font-size="18" font-weight="500" dominant-baseline="middle"><textPath href="#tA" startOffset="18%" text-anchor="middle">Défense · Microsoft Defender</textPath></text>
+   <text font-size="17" dominant-baseline="middle"><textPath href="#bA" startOffset="50%" text-anchor="middle">Soutien N1 et N2</textPath></text>
+
+   <circle cx="305" cy="308" r="190" fill="var(--sh)"/>
+   <circle cx="300" cy="300" r="190" fill="url(#gA)"/>
+   <circle cx="300" cy="300" r="189" fill="none" stroke="url(#edge)" stroke-width="2"/>
+   <text font-size="17" font-weight="500" dominant-baseline="middle"><textPath href="#tB" startOffset="16%" text-anchor="middle">Appareils · Intune · SCCM</textPath></text>
+   <text font-size="16" dominant-baseline="middle"><textPath href="#bB" startOffset="50%" text-anchor="middle">Empaquetage · PSADT v4</textPath></text>
+
+   <circle cx="304" cy="307" r="134" fill="var(--sh)"/>
+   <circle cx="300" cy="300" r="134" fill="url(#gB)"/>
+   <circle cx="300" cy="300" r="133" fill="none" stroke="url(#edge)" stroke-width="2"/>
+   <text font-size="16" font-weight="500" dominant-baseline="middle"><textPath href="#tC" startOffset="17%" text-anchor="middle">Identité · Entra ID · MFA</textPath></text>
+   <text font-size="15" dominant-baseline="middle"><textPath href="#bC" startOffset="50%" text-anchor="middle">PowerShell · Graph</textPath></text>
+
+   <g id="sweep" pointer-events="none"><path d="M300 300 L550 300 A250 250 0 0 0 491.5 139.3 Z" fill="url(#sw)"/><path d="M300 300 L550 300" stroke="#ff4f00" stroke-width="2" opacity=".75"/></g>
+   <g pointer-events="none">
+    <circle class="blip" cx="410" cy="490.5" r="5" fill="#ff4f00" style="--t:1.17s"/><circle class="blip rg" cx="410" cy="490.5" r="6" fill="none" stroke="#ff4f00" stroke-width="2" style="--t:1.17s"/>
+    <circle class="blip" cx="146.8" cy="244.3" r="5" fill="#ff4f00" style="--t:3.89s"/><circle class="blip rg" cx="146.8" cy="244.3" r="6" fill="none" stroke="#ff4f00" stroke-width="2" style="--t:3.89s"/>
+    <circle class="blip" cx="368.8" cy="218" r="4" fill="#ff4f00" style="--t:6.03s"/><circle class="blip rg" cx="368.8" cy="218" r="5" fill="none" stroke="#ff4f00" stroke-width="2" style="--t:6.03s"/>
+   </g>
+   <circle cx="303" cy="305" r="80" fill="var(--sh)"/>
+   <circle cx="300" cy="300" r="80" fill="url(#gC)"/>
+   <g id="core" fill="none" stroke="var(--fp)" stroke-width="2.4" stroke-linecap="round" opacity=".9">
+    <circle cx="300" cy="300" r="10" stroke-dasharray="40 23"/>
+    <circle cx="300" cy="300" r="18" stroke-dasharray="70 14 20 9"/>
+    <circle cx="300" cy="300" r="26" stroke-dasharray="96 12 40 15"/>
+    <circle cx="300" cy="300" r="34" stroke-dasharray="120 18 60 16"/>
+    <circle cx="300" cy="300" r="42" stroke-dasharray="150 14 82 18"/>
+    <circle cx="300" cy="300" r="50" stroke-dasharray="190 22 70 32"/>
+    <circle cx="300" cy="300" r="58" stroke-dasharray="230 30 64 40"/>
+    <circle cx="300" cy="300" r="66" stroke-dasharray="260 40 60 55" opacity=".6"/>
+   </g>
+   <circle cx="300" cy="300" r="79" fill="none" stroke="url(#edge)" stroke-width="2"/>
+
+   <g id="needle">
+    <path d="M300 300 L478 122" stroke="var(--acc)" stroke-width="5" stroke-linecap="round"/>
+    <path d="M300 300 L262 338" stroke="var(--acc)" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+    <circle cx="478" cy="122" r="8" fill="var(--acc)"/>
+    <circle cx="300" cy="300" r="13" fill="var(--acc)"/>
+    <circle cx="296" cy="296" r="4" fill="#fff" opacity=".7"/>
+   </g>
+   <circle id="glintc" cx="300" cy="300" r="290" fill="url(#glint)" pointer-events="none"/>
+  </svg>
+ </div>
+</section>
+
+<section class="band" id="parcours" aria-labelledby="h-parcours">
+ <div class="wrap">
+  <p class="kick">Parcours</p>
+  <h2 id="h-parcours">Du soutien technique à la sécurité de l’identité</h2>
+  <div class="scale" id="scale" aria-hidden="true">
+   <div class="rail"></div>
+  </div>
+  <ol class="steps">
+   <li><time>Août 2022 à juin 2025</time><b>DEC en Techniques de l’informatique</b><small>Cégep de Thetford</small></li>
+   <li><time>Mai à août 2024</time><b>Stage de technicien informatique</b><small>CISSS de Chaudière-Appalaches, DRI</small></li>
+   <li><time>Avril 2025</time><b>1re place au Cyberhack</b><small>UQAR, équipe Mineurs de Bits, 6 flags sur 7</small></li>
+   <li><time>Septembre 2025</time><b>Technicien informatique</b><small>Cégep de Lévis, en poste aujourd’hui</small></li>
+   <li class="next"><time>En continu</time><b>Labo de sécurité des LLM</b><small>Proxmox, Ollama et garak</small></li>
+  </ol>
+ </div>
+</section>
+
+<section class="band" id="competences" aria-labelledby="h-comp" style="padding-top:0">
+ <div class="wrap">
+  <p class="kick">Compétences</p>
+  <h2 id="h-comp">Identité, appareils et protection dans l’écosystème Microsoft</h2>
+  <div class="read" id="read"></div>
+  <p class="note">En noir&nbsp;: mon domaine principal, la sécurité de l’identité.</p>
+ </div>
+</section>
+
+<section class="band dark" id="experience" aria-labelledby="h-exp">
+ <div class="wrap">
+  <p class="kick">Expérience et formation</p>
+  <h2 id="h-exp">Deux milieux exigeants&nbsp;: l’éducation et la santé</h2>
+  <div class="cols">
+   <div>
+    <h4>Expérience</h4>
+    <article class="job">
+     <time>Depuis septembre 2025</time>
+     <h3>Technicien informatique</h3>
+     <p>Cégep de Lévis. Entra ID, Intune, Defender et PowerShell sur <span class="num" data-n="2000">2&nbsp;000</span> postes Windows.</p>
+     <span class="on"><i></i>Poste actuel</span>
+    </article>
+    <article class="job">
+     <time>En parallèle</time>
+     <h3>Agent administratif</h3>
+     <p>CISSS de Chaudière-Appalaches</p>
+     <span class="on"><i></i>Poste actuel</span>
+    </article>
+    <article class="job">
+     <time>Mai à août 2024</time>
+     <h3>Stage de technicien informatique</h3>
+     <p>CISSS de Chaudière-Appalaches, Direction des ressources informationnelles. Soutien et assistance à distance, incidents documentés dans Octopus, maintenance des postes et serveurs, téléphonie IP et inventaire.</p>
+    </article>
+   </div>
+   <div>
+    <h4>Formation</h4>
+    <article class="job">
+     <time>Août 2022 à juin 2025</time>
+     <h3>DEC en Techniques de l’informatique</h3>
+     <p>Cégep de Thetford</p>
+    </article>
+    <article class="job">
+     <time>Formations en ligne</time>
+     <h3>Cybersécurité</h3>
+     <p>TryHackMe&nbsp;: parcours SOC Level 1 et Cyber Security 101. Cisco&nbsp;: Introduction to Cybersecurity.</p>
+    </article>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="distinctions" aria-labelledby="h-dist">
+ <div class="wrap">
+  <p class="kick">Distinctions et pratique</p>
+  <h2 id="h-dist" style="margin-bottom:clamp(28px,4vw,48px)">Une victoire au Cyberhack, un labo pour aller plus loin</h2>
+  <div class="duo">
+   <article class="panel">
+    <div class="big" aria-hidden="true">1<sup>re</sup></div>
+    <h3>1re place au Cyberhack 2025</h3>
+    <p>Avril 2025, à l’Université du Québec à Rimouski (UQAR). Avec l’équipe Mineurs de Bits, <span class="num" data-n="6">6</span> flags sur 7.</p>
+   </article>
+   <article class="panel" id="certs">
+    <div class="cert">
+     <svg class="seal" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="var(--ink)" stroke-width="2"/><circle cx="32" cy="32" r="23" fill="var(--ink)"/><path d="M32 18c-5 0-9 4-9 9v3h-2v14h22V30h-2v-3c0-5-4-9-9-9Zm-5 12v-3a5 5 0 0 1 10 0v3Z" fill="var(--bg)"/><circle cx="32" cy="37" r="2.6" fill="var(--acc)"/></svg>
+     <div>
+      <h3>Labo de sécurité des LLM</h3>
+      <p>Serveur Proxmox, modèles sous Ollama, attaques par injection de prompt avec garak.</p>
+      <span class="st">En continu</span>
+     </div>
     </div>
-    <div class="hero-visual">
-      <div class="hex-grid">
-        <div class="hex-ring ring-1"></div>
-        <div class="hex-ring ring-2"></div>
-        <div class="hex-ring ring-3"></div>
-        <div class="center-orb">
-          <div class="orb-inner">
-            <span class="orb-icon">⬡</span>
-          </div>
-        </div>
-      </div>
-      <div class="floating-code">
-        <div class="code-line c1">NMAP SCAN</div>
-        <div class="code-line c2">WIRESHARK</div>
-        <div class="code-line c3">AD / M365</div>
-        <div class="code-line c4">SEC+ PREP</div>
-        <div class="code-line c5">CTF / LAB</div>
-      </div>
+    <div class="cert">
+     <svg class="seal" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="4 4"/><path d="M32 12 48 18v12c0 11-7 18-16 22-9-4-16-11-16-22V18Z" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linejoin="round"/><path pathLength="1" d="m25 31 5 5 9-10" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+     <div>
+      <h3>SOC Level 1, TryHackMe</h3>
+      <p>Parcours complet de détection et d’analyse en centre des opérations de sécurité.</p>
+      <span class="st">Terminé</span>
+     </div>
     </div>
-  </section>
+   </article>
+  </div>
+ </div>
+</section>
 
-  <!-- ABOUT SECTION -->
-  <section id="about" class="about section">
-    <div class="section-header">
-      <div class="section-tag"><section id="about"></div>
-      <h2 class="section-title">PROFIL <span class="accent">SYSTÈME</span></h2>
-    </div>
-    <div class="about-grid">
-      <div class="about-avatar-wrapper">
-        <div class="avatar-frame">
-          <div class="avatar-hex">
-            <div class="avatar-inner">
-              <div class="avatar-icon">
-                <span>DS</span>
-              </div>
-            </div>
-          </div>
-          <div class="avatar-glow-ring"></div>
-          <div class="avatar-scan"></div>
-        </div>
-        <div class="avatar-data">
-          <div class="data-row"><span class="data-key">ID:</span><span class="data-val">DAOUDA_SOW</span></div>
-          <div class="data-row"><span class="data-key">NIVEAU:</span><span class="data-val">JUNIOR</span></div>
-          <div class="data-row"><span class="data-key">STATUT:</span><span class="data-val accent">DISPONIBLE</span></div>
-          <div class="data-row"><span class="data-key">LIEU:</span><span class="data-val">QUÉBEC, CA</span></div>
-          <div class="data-row"><span class="data-key">CERT.:</span><span class="data-val accent">SEC+ EN COURS</span></div>
-        </div>
-      </div>
-      <div class="about-text-wrapper">
-        <div class="about-badge">// À PROPOS</div>
-        <h3 class="about-heading">Technicien Informatique<br/><span class="accent">& Passionné Cybersécurité</span></h3>
-        <p class="about-paragraph">
-          Diplômé du <strong>DEC en Techniques de l'informatique (2025)</strong>, j'ai acquis une expérience 
-          terrain au <strong>CISSS de Chaudière-Appalaches</strong> dans un environnement critique où la 
-          sécurité des données de santé est primordiale.
-        </p>
-        <p class="about-paragraph">
-          Passionné par la défense proactive des systèmes, je prépare activement la certification 
-          <strong>CompTIA Security+</strong> et participe à des compétitions CTF pour renforcer mes compétences 
-          pratiques en cybersécurité offensive et défensive.
-        </p>
-        <p class="about-paragraph">
-          Mon objectif : devenir un expert reconnu en cybersécurité et contribuer à la protection 
-          des infrastructures critiques, notamment dans le domaine de la <strong>santé numérique</strong>.
-        </p>
-        <div class="about-tags">
-          <span class="tag">Cybersécurité</span>
-          <span class="tag">Windows Server</span>
-          <span class="tag">Microsoft 365</span>
-          <span class="tag">Active Directory</span>
-          <span class="tag">Réseaux</span>
-          <span class="tag">Python</span>
-          <span class="tag">CTF Player</span>
-          <span class="tag">CompTIA SEC+</span>
-        </div>
-      </div>
-    </div>
-    <div class="section-footer-tag"></section></div>
-  </section>
+<section class="band aim" id="cap" aria-labelledby="h-cap" style="padding-top:0">
+ <div class="wrap">
+  <div>
+   <p class="kick">Intérêts</p>
+   <h2 id="h-cap">Ce qui me passionne&nbsp;: l’analyse SOC et la sécurité de l’IA</h2>
+  </div>
+  <div class="paths">
+   <div class="path">
+    <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="3" y="7" width="38" height="26" rx="4" fill="none" stroke="var(--ink)" stroke-width="2.2"/><path pathLength="1" d="M9 25l6-7 5 4 6-9 6 6" fill="none" stroke="var(--acc)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 39h14M22 33v6" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/></svg>
+    <div><b>Analyste SOC</b><span>Détecter et analyser les incidents, en m’appuyant sur ce que je connais des identités et des postes.</span></div>
+   </div>
+   <div class="path">
+    <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 3 38 9v11c0 10-7 17-16 21C13 37 6 30 6 20V9Z" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round"/><circle cx="22" cy="20" r="3" fill="var(--acc)"/><path d="M22 13v4M22 23v4M15 20h4M25 20h4M17 15l2.5 2.5M24.5 22.5 27 25M27 15l-2.5 2.5M19.5 22.5 17 25" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <div><b>Sécurité de l’IA</b><span>Comprendre comment les modèles de langage cèdent à l’injection de prompt, dans mon labo maison.</span></div>
+   </div>
+  </div>
+ </div>
+</section>
 
-  <!-- SKILLS SECTION -->
-  <section id="skills" class="skills section">
-    <div class="section-header">
-      <div class="section-tag"><section id="skills"></div>
-      <h2 class="section-title">CAPACITÉS <span class="accent">SYSTÈME</span></h2>
-    </div>
-    <div class="skills-container">
-      <div class="skills-category">
-        <div class="category-header">
-          <span class="cat-icon">🛡️</span>
-          <h3>CYBERSÉCURITÉ</h3>
-        </div>
-        <div class="skill-bars">
-          <div class="skill-item">
-            <div class="skill-info"><span>Analyse de vulnérabilités</span><span class="skill-pct">72%</span></div>
-            <div class="skill-bar"><div class="skill-fill" style="--w:72%"></div></div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-info"><span>Réseaux & Protocoles</span><span class="skill-pct">80%</span></div>
-            <div class="skill-bar"><div class="skill-fill" style="--w:80%"></div></div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-info"><span>CTF / Ethical Hacking</span><span class="skill-pct">65%</span></div>
-            <div class="skill-bar"><div class="skill-fill" style="--w:65%"></div></div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-info"><span>CompTIA Security+</span><span class="skill-pct">70%</span></div>
-            <div class="skill-bar"><div class="skill-fill" style="--w:70%"></div></div>
-          </div>
-        </div>
-      </div>
+<section class="band contact" id="contact" aria-labelledby="h-contact">
+ <div class="wrap">
+  <div>
+   <p class="kick">Contact</p>
+   <h2 id="h-contact">Un projet TI ou de sécurité&nbsp;? Parlons-en.</h2>
+   <p class="lead">Je travaille aussi à mon compte sous le nom Poulo TI.</p>
+  </div>
+  <div class="links">
+  <a class="site" href="https://pouloti.com" rel="noopener">pouloti.com
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+  <a class="site alt" href="https://www.linkedin.com/in/daouda-sow-ab02a1171" rel="noopener">LinkedIn
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+  </div>
+ </div>
+</section>
 
-      <div class="skills-category">
-        <div class="category-header">
-          <span class="cat-icon">🔧</span>
-          <h3>SYSTÈMES & ADMIN</h3>
-        </div>
-        <div class="skill-bars">
-          <div class="skill-item">
-            <div class="skill-info"><span>Windows Server / AD</span><span class="skill-pct">82%</span></div>
-            <div class="skill-bar"><div class="skill-fill" style="--w:82%"></div></div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-info"><span>Microsoft 365 Admin</span><span class="skill-pct">85%</span></div>
-            <div class="skill-bar"><div class="skill-fill" style="--w:85%"></div></div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-info"><span>Support TI N1-N2</span><span class="skill-pct">90%</span></div>
-            <div class="skill-bar"><div class="skill-fill" style="--w:90%"></div></div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-info"><span>Virtualisation (VMware)</span><span class="skill-pct">70%</span></div>
-            <div class="skill-bar"><div class="skill-fill" style="--w:70%"></div></div>
-          </div>
-        </div>
-      </div>
+</main>
 
-      <div class="skills-category">
-        <div class="category-header">
-          <span class="cat-icon">⚡</span>
-          <h3>PROGRAMMATION</h3>
-        </div>
-        <div class="skill-bars">
-          <div class="skill-item">
-            <div class="skill-info"><span>Python</span><span class="skill-pct">75%</span></div>
-            <div class="skill-bar"><div class="skill-fill" style="--w:75%"></div></div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-info"><span>PowerShell / Bash</span><span class="skill-pct">72%</span></div>
-            <div class="skill-bar"><div class="skill-fill" style="--w:72%"></div></div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-info"><span>SQL / Bases de données</span><span class="skill-pct">68%</span></div>
-            <div class="skill-bar"><div class="skill-fill" style="--w:68%"></div></div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-info"><span>Java / Web (HTML/CSS/JS)</span><span class="skill-pct">65%</span></div>
-            <div class="skill-bar"><div class="skill-fill" style="--w:65%"></div></div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="section-footer-tag"></section></div>
-  </section>
+<footer>
+ <div class="wrap">
+  <span>Daouda Sow · Lévis, Québec</span>
+  <span>Sécurité de l’identité et des postes Microsoft</span>
+ </div>
+</footer>
 
-  <!-- PROJECTS SECTION -->
-  <section id="projects" class="projects section">
-    <div class="section-header">
-      <div class="section-tag"><section id="projects"></div>
-      <h2 class="section-title">PROJETS & <span class="accent">HOMELAB</span></h2>
-    </div>
-    <div class="projects-grid">
+<script>
+{
+ const ns='http://www.w3.org/2000/svg';
+ const ticks=document.getElementById('ticks');
+ let t='';
+ for(let i=0;i<120;i++){
+  const a=i*3*Math.PI/180,long=i%10===0,mid=i%5===0;
+  const r1=long?268:mid?274:279,r2=287;
+  t+=`<line x1="${(300+r1*Math.cos(a)).toFixed(1)}" y1="${(300+r1*Math.sin(a)).toFixed(1)}" x2="${(300+r2*Math.cos(a)).toFixed(1)}" y2="${(300+r2*Math.sin(a)).toFixed(1)}" stroke-width="${long?2.4:mid?1.6:1}" opacity="${long?1:mid?.8:.5}"/>`;
+ }
+ ticks.innerHTML=t;
 
-      <div class="project-card featured">
-        <div class="card-glow"></div>
-        <div class="card-header">
-          <div class="card-icons">
-            <span class="card-icon">🏥</span>
-          </div>
-          <div class="card-links">
-            <a href="#" class="card-link" title="LinkedIn">⬡</a>
-          </div>
-        </div>
-        <div class="card-badge">EXPÉRIENCE TERRAIN</div>
-        <h3 class="card-title">Support TI — CISSS</h3>
-        <p class="card-desc">Support technique niveau 1-2 dans un environnement hospitalier critique. Gestion des incidents, déploiement de postes, administration Active Directory et sensibilisation à la cybersécurité des données de santé.</p>
-        <div class="card-tags">
-          <span>Windows Server</span><span>Active Directory</span><span>M365</span><span>Ticketing</span>
-        </div>
-        <div class="card-footer">
-          <span class="card-stat">📍 Chaudière-Appalaches</span>
-          <span class="card-stat">🏛️ Santé Numérique</span>
-        </div>
-      </div>
+ const skills=[
+  ['Identité et accès (IAM)','MFA et accès conditionnel, revue des comptes à privilèges.',['Entra ID','Accès conditionnel','Active Directory'],1],
+  ['Gestion des postes','Politiques et profils de conformité sur <span class="num" data-n="2000">2\u00a0000</span> postes Windows 10 et 11, en co-gestion SCCM et Intune.',['Intune','SCCM'],0],
+  ['Sécurité des postes','Protection des points de terminaison.',['Microsoft Defender'],0],
+  ['Empaquetage d’applications','Environ <span class="num" data-n="50">50</span> applications Win32 déployées.',['PSADT v4'],0],
+  ['Automatisation','Scripts d’arrivées, de départs et de rapports de parc.',['PowerShell','Microsoft Graph'],0],
+  ['Sécurité des LLM','Attaques par injection de prompt dans mon labo maison.',['garak','Ollama','Proxmox'],0],
+  ['Analyse SOC','Parcours SOC Level 1 de TryHackMe terminé.',['TryHackMe'],0],
+  ['Environnement Microsoft','Services infonuagiques et virtualisation.',['Microsoft 365','Hyper-V'],0],
+  ['Soutien aux utilisateurs','Résolution de problèmes de premier et deuxième niveau.',['Soutien N1','Soutien N2'],0]
+ ];
+ document.getElementById('read').innerHTML=skills.map(([h,p,tg,hot])=>
+  `<div class="row${hot?' hot':''}"><h3>${h}</h3><p>${p}</p><div class="tags">${tg.map((x,j)=>`<span style="--j:${j}">${x}</span>`).join('')}</div></div>`).join('');
 
-      <div class="project-card">
-        <div class="card-glow"></div>
-        <div class="card-header">
-          <div class="card-icons"><span class="card-icon">🔬</span></div>
-          <div class="card-links">
-            <a href="#" class="card-link">⬡</a>
-          </div>
-        </div>
-        <h3 class="card-title">Homelab SOC Personnel</h3>
-        <p class="card-desc">Mise en place d'un environnement SIEM domestique (ELK Stack/Wazuh) pour monitorer les logs réseau, détecter les anomalies et simuler des scénarios d'attaques en toute sécurité.</p>
-        <div class="card-tags">
-          <span>Wazuh</span><span>ELK Stack</span><span>Linux</span><span>Proxmox</span>
-        </div>
-        <div class="card-footer">
-          <span class="card-stat">🔧 En construction</span>
-          <span class="card-stat">🏠 Homelab</span>
-        </div>
-      </div>
+ const s0=2022,s1=2027.5;
+ const pos=y=>((y-s0)/(s1-s0)*100).toFixed(2)+'%';
+ let sc='';
+ for(let y=s0;y<s1;y++){
+  sc+=`<div class="yr" style="left:${pos(y)}"><span>${y}</span></div>`;
+  for(const q of [.25,.5,.75])if(y+q<s1)sc+=`<div class="mn" style="left:${pos(y+q)}"></div>`;
+ }
+ const evs=[[2022+7/12,'Début du DEC'],[2024+4/12,'Stage au CISSS'],[2025+3/12,'Cyberhack'],[2025+8/12,'Cégep de Lévis']];
+ sc+=evs.map(([y,l],i)=>`<div class="ev${i===3?' r':''}" style="left:${pos(y)};--k:${i}"><span>${l}</span></div>`).join('');
+ const d=new Date(),start=new Date(d.getFullYear(),0,1),end=new Date(d.getFullYear()+1,0,1);
+ const yNow=d.getFullYear()+(d-start)/(end-start);
+ if(yNow>s0&&yNow<s1)sc+=`<div class="now" style="left:${pos(yNow)}"><i></i><span>Aujourd’hui</span></div>`;
+ document.getElementById('scale').insertAdjacentHTML('beforeend',sc);
 
-      <div class="project-card">
-        <div class="card-glow"></div>
-        <div class="card-header">
-          <div class="card-icons"><span class="card-icon">⚔️</span></div>
-          <div class="card-links">
-            <a href="https://tryhackme.com" target="_blank" class="card-link">↗</a>
-          </div>
-        </div>
-        <h3 class="card-title">CTF & Compétitions Cyber</h3>
-        <p class="card-desc">Participation à des Capture The Flag et compétitions de cybersécurité. Pratique de l'analyse forensique, exploitation web, cryptographie et reconnaissance réseau dans des environnements simulés.</p>
-        <div class="card-tags">
-          <span>TryHackMe</span><span>Nmap</span><span>Burp Suite</span><span>OSINT</span>
-        </div>
-        <div class="card-footer">
-          <span class="card-stat">🎯 En cours</span>
-          <span class="card-stat">🏆 Compétitions</span>
-        </div>
-      </div>
 
-      <div class="project-card">
-        <div class="card-glow"></div>
-        <div class="card-header">
-          <div class="card-icons"><span class="card-icon">🖥️</span></div>
-          <div class="card-links">
-            <a href="#" class="card-link">⬡</a>
-          </div>
-        </div>
-        <h3 class="card-title">Audit de Vulnérabilités Web</h3>
-        <p class="card-desc">Pratique de l'audit de sécurité d'applications web (OWASP Top 10) en environnement contrôlé. Détection d'injections SQL, XSS, CSRF et mauvaises configurations de sécurité.</p>
-        <div class="card-tags">
-          <span>OWASP</span><span>Burp Suite</span><span>DVWA</span><span>Kali Linux</span>
-        </div>
-        <div class="card-footer">
-          <span class="card-stat">🔐 Éthique</span>
-          <span class="card-stat">📚 Apprentissage</span>
-        </div>
-      </div>
+ const prog=document.querySelector('.prog'),links=[...document.querySelectorAll('nav a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+ let r2=0;
+ const upd=()=>{r2=0;const h=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${h>0?Math.min(1,scrollY/h).toFixed(4):0})`;
+  let cur=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<innerHeight*.4)cur=i});
+  links.forEach((a,i)=>{a.classList.toggle('on',i===cur);if(i===cur)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})};
+ addEventListener('scroll',()=>{if(!r2)r2=requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd);upd();
 
-      <div class="project-card">
-        <div class="card-glow"></div>
-        <div class="card-header">
-          <div class="card-icons"><span class="card-icon">📜</span></div>
-          <div class="card-links">
-            <a href="#" class="card-link">↗</a>
-          </div>
-        </div>
-        <h3 class="card-title">Certification CompTIA Security+</h3>
-        <p class="card-desc">Préparation active à la certification Security+. Étude des domaines : menaces & attaques, architecture sécurisée, implémentation, opérations & réponse aux incidents, gouvernance & conformité.</p>
-        <div class="card-tags">
-          <span>CompTIA</span><span>Security+</span><span>NIST</span><span>ISO 27001</span>
-        </div>
-        <div class="card-footer">
-          <span class="card-stat">📅 Prévue 2025</span>
-          <span class="card-stat">🎓 Certification</span>
-        </div>
-      </div>
-
-      <div class="project-card">
-        <div class="card-glow"></div>
-        <div class="card-header">
-          <div class="card-icons"><span class="card-icon">🌐</span></div>
-          <div class="card-links">
-            <a href="#" class="card-link">⬡</a>
-          </div>
-        </div>
-        <h3 class="card-title">Administration Réseau Lab</h3>
-        <p class="card-desc">Configuration et sécurisation d'un réseau virtuel complet : VLAN, pare-feu pfSense, VPN WireGuard, DNS sécurisé et surveillance du trafic via Wireshark et Suricata IDS.</p>
-        <div class="card-tags">
-          <span>pfSense</span><span>VPN</span><span>VLAN</span><span>Suricata</span>
-        </div>
-        <div class="card-footer">
-          <span class="card-stat">🔧 Environnement VM</span>
-          <span class="card-stat">🏠 Homelab</span>
-        </div>
-      </div>
-
-    </div>
-    <div class="section-footer-tag"></section></div>
-  </section>
-
-  <!-- CONTACT SECTION -->
-  <section id="contact" class="contact section">
-    <div class="section-header">
-      <div class="section-tag"><section id="contact"></div>
-      <h2 class="section-title">ÉTABLIR <span class="accent">CONNEXION</span></h2>
-    </div>
-    <div class="contact-wrapper">
-      <div class="contact-info">
-        <div class="contact-text">
-          <p class="contact-intro">
-            À la recherche d'une opportunité en cybersécurité ou administration systèmes au Québec.
-            Disponible pour un poste junior, un stage ou une collaboration. Le signal est ouvert.
-          </p>
-        </div>
-        <div class="contact-channels">
-          <a href="mailto:daouda.sow@email.com" class="channel-item">
-            <div class="channel-icon">📧</div>
-            <div class="channel-info">
-              <span class="channel-label">EMAIL</span>
-              <span class="channel-value">daouda.sow@email.com</span>
-            </div>
-            <span class="channel-arrow">→</span>
-          </a>
-          <a href="https://linkedin.com/in/daouda-sow" target="_blank" class="channel-item">
-            <div class="channel-icon">💼</div>
-            <div class="channel-info">
-              <span class="channel-label">LINKEDIN</span>
-              <span class="channel-value">in/daouda-sow</span>
-            </div>
-            <span class="channel-arrow">→</span>
-          </a>
-          <a href="https://github.com/daoudasow" target="_blank" class="channel-item">
-            <div class="channel-icon">⬡</div>
-            <div class="channel-info">
-              <span class="channel-label">GITHUB</span>
-              <span class="channel-value">@daoudasow</span>
-            </div>
-            <span class="channel-arrow">→</span>
-          </a>
-          <a href="https://tryhackme.com/p/daouda" target="_blank" class="channel-item">
-            <div class="channel-icon">🛡️</div>
-            <div class="channel-info">
-              <span class="channel-label">TRYHACKME</span>
-              <span class="channel-value">@daouda</span>
-            </div>
-            <span class="channel-arrow">→</span>
-          </a>
-        </div>
-      </div>
-
-      <form class="contact-form" id="contact-form">
-        <div class="form-group">
-          <label class="form-label">IDENTIFIANT</label>
-          <input type="text" class="form-input" placeholder="Votre nom..." />
-          <div class="input-glow"></div>
-        </div>
-        <div class="form-group">
-          <label class="form-label">EMAIL</label>
-          <input type="email" class="form-input" placeholder="votre@email.com" />
-          <div class="input-glow"></div>
-        </div>
-        <div class="form-group">
-          <label class="form-label">SUJET</label>
-          <input type="text" class="form-input" placeholder="Objet de la mission..." />
-          <div class="input-glow"></div>
-        </div>
-        <div class="form-group">
-          <label class="form-label">MESSAGE</label>
-          <textarea class="form-input form-textarea" placeholder="Décrivez votre opportunité..."></textarea>
-          <div class="input-glow"></div>
-        </div>
-        <button type="submit" class="btn btn-primary btn-full">
-          <span class="btn-text">ENVOYER TRANSMISSION</span>
-          <span class="btn-glow"></span>
-        </button>
-      </form>
-    </div>
-    <div class="section-footer-tag"></section></div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer class="footer">
-    <div class="footer-line"></div>
-    <div class="footer-content">
-      <div class="footer-logo">
-        <span class="bracket">[</span>
-        <span class="logo-text">DAOUDA<span class="accent">SOW</span></span>
-        <span class="bracket">]</span>
-      </div>
-      <div class="footer-text">
-        <span class="footer-copy">© 2025 Daouda Sow — Québec, Canada</span>
-        <span class="footer-sep">|</span>
-        <span class="footer-made">Codé avec ♥ et passion pour la cybersécurité</span>
-      </div>
-      <div class="footer-system">
-        <span class="sys-dot"></span>
-        <span>SYSTEM NOMINAL</span>
-      </div>
-    </div>
-  </footer>
-
-  <script src="script.js"></script>
+ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ if(!calm){
+  const h1=document.getElementById('nom'),nm=h1.textContent;let k=0;
+  h1.setAttribute('aria-label',nm);
+  h1.innerHTML=nm.split(' ').map(w=>`<span class="w" aria-hidden="true">${[...w].map(c=>`<span class="ch"><span style="--d:${k++}">${c}</span></span>`).join('')}</span>`).join(' ');
+  const dialEl=document.querySelector('.dial'),txt=document.querySelector('.hero .txt');
+  let raf=0;
+  const spinTicks=()=>{raf=0;const y=scrollY;ticks.setAttribute('transform',`rotate(${(y*.08).toFixed(2)} 300 300)`);
+   if(innerWidth>860&&y<1500){dialEl.style.setProperty('--py',(y*.12).toFixed(1)+'px');txt.style.setProperty('--pt',(y*-.05).toFixed(1)+'px')}};
+  addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(spinTicks)},{passive:true});
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+   const hero=document.querySelector('.hero'),dial=document.querySelector('.dial'),gl=document.getElementById('glint');
+   const cl=v=>Math.max(-.6,Math.min(.6,v));
+   const dk=document.querySelector('.dark');
+   dk.addEventListener('pointermove',e=>{const r=dk.getBoundingClientRect();dk.style.setProperty('--sx',(e.clientX-r.left).toFixed(0)+'px');dk.style.setProperty('--sy',(e.clientY-r.top).toFixed(0)+'px')});
+   document.querySelectorAll('.btn,.site').forEach(b=>{b.classList.add('mag');
+    b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.translate=`${(((e.clientX-r.left)/r.width-.5)*12).toFixed(1)}px ${(((e.clientY-r.top)/r.height-.5)*8).toFixed(1)}px`});
+    b.addEventListener('pointerleave',()=>{b.style.translate=''})});
+   hero.addEventListener('pointermove',e=>{const r=dial.getBoundingClientRect(),x=cl((e.clientX-r.left)/r.width-.5),y=cl((e.clientY-r.top)/r.height-.5);
+    dial.style.setProperty('--ry',(x*14).toFixed(2)+'deg');dial.style.setProperty('--rx',(-y*14).toFixed(2)+'deg');
+    gl.setAttribute('cx',(.5+x*.7).toFixed(3));gl.setAttribute('cy',(.5+y*.7).toFixed(3));dial.classList.add('lit')});
+   hero.addEventListener('pointerleave',()=>{dial.style.setProperty('--rx','0deg');dial.style.setProperty('--ry','0deg');dial.classList.remove('lit')});
+   document.querySelectorAll('.panel,.path').forEach(el=>{
+    el.classList.add('tilt');
+    el.addEventListener('pointerenter',()=>el.classList.add('hov'));
+    el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+     el.style.setProperty('--ry',((x-.5)*6).toFixed(2)+'deg');el.style.setProperty('--rx',((.5-y)*6).toFixed(2)+'deg');
+     el.style.setProperty('--mx',(x*100).toFixed(1)+'%');el.style.setProperty('--my',(y*100).toFixed(1)+'%')});
+    el.addEventListener('pointerleave',()=>{el.classList.remove('hov');el.style.setProperty('--rx','0deg');el.style.setProperty('--ry','0deg')});
+   });
+  }
+ }
+ if('IntersectionObserver' in window&&!calm){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('main .kick,main h2,.scale,.steps li,.row,.job,.panel,.path').forEach(el=>{
+   if(el.closest('.hero'))return;
+   const sib=[...el.parentElement.children].filter(x=>x.tagName===el.tagName);
+   el.style.setProperty('--i',Math.min(Math.max(sib.indexOf(el),0),6));
+   el.classList.add('rv');io.observe(el);
+  });
+  const fmt=n=>n.toLocaleString('fr-CA');
+  const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);
+   const el=e.target,n=+el.dataset.n,t0=performance.now(),dur=n>100?1800:1100;
+   const st=t=>{const q=Math.min((t-t0)/dur,1);el.textContent=fmt(Math.round(n*(1-Math.pow(1-q,4))));if(q<1)requestAnimationFrame(st)};
+   requestAnimationFrame(st)}),{threshold:.6});
+  document.querySelectorAll('.num').forEach(el=>{el.textContent='0';cio.observe(el)});
+ }
+}
+</script>
 </body>
 </html>
