@@ -58,10 +58,10 @@ nav a.on{color:var(--ink)}nav a.on::after{transform:none}
 .dial{width:100%;max-width:640px;justify-self:center;display:block}
 .dial text{font-family:Geist,system-ui,sans-serif;fill:var(--rl)}
 #bez,#core{transform-box:view-box;transform-origin:300px 300px}
+#bez{animation:spin 240s linear infinite}
+#core{animation:spin 90s linear infinite reverse}
+#needle{animation:settle 2.6s ease-in-out .3s both,sway 7s ease-in-out 2.9s infinite;transform-box:view-box;transform-origin:300px 300px}
 @media (prefers-reduced-motion:no-preference){
- #bez{animation:spin 240s linear infinite}
- #core{animation:spin 90s linear infinite reverse}
- #needle{animation:settle 2.6s ease-in-out .3s both,sway 7s ease-in-out 2.9s infinite;transform-box:view-box;transform-origin:300px 300px}
  .hero .txt>*{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
  .hero .txt>*:nth-child(2){animation-delay:.08s}.hero .txt>*:nth-child(3){animation-delay:.16s}
  .hero .txt>*:nth-child(4){animation-delay:.24s}.hero .txt>*:nth-child(5){animation-delay:.32s}
@@ -202,11 +202,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 .steps li.next time{display:flex;align-items:center;gap:8px}
 .steps li.next time::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc);flex:none}
 .steps b{transition:color .3s}.steps li:hover b{color:var(--acc2)}
+.ch>span{animation:up 1s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.12s + var(--d,0)*45ms)}
+#sweep{animation:spin 7s linear infinite}
+.blip{animation:blip 7s linear infinite;animation-delay:var(--t,0s)}
+.blip.rg{transform-box:fill-box;transform-origin:center;animation-name:blipr}
 @media (prefers-reduced-motion:no-preference){
- .ch>span{animation:up 1s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.12s + var(--d,0)*45ms)}
- #sweep{animation:spin 7s linear infinite}
- .blip{animation:blip 7s linear infinite;animation-delay:var(--t,0s)}
- .blip.rg{transform-box:fill-box;transform-origin:center;animation-name:blipr}
  .hero .txt{translate:0 var(--pt,0px)}
  .dial{translate:0 var(--py,0px)}
  main h2.rv{clip-path:inset(0 0 100% 0);transform:translateY(34px);transition:clip-path 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1),opacity .8s}
@@ -219,7 +219,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 @keyframes up{from{transform:translateY(110%)}}
 @keyframes blip{0%{opacity:0}2%{opacity:1}30%{opacity:0}100%{opacity:0}}
 @keyframes blipr{0%{opacity:0;transform:scale(.3)}2%{opacity:.9;transform:scale(.3)}35%{opacity:0;transform:scale(2.8)}100%{opacity:0;transform:scale(2.8)}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.site{transition:none}#sweep{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.site{transition:none}}
 </style>
 </head>
 <body>
@@ -529,10 +529,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
  addEventListener('scroll',()=>{if(!r2)r2=requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd);upd();
 
  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
- if(!calm){
+ {
   const h1=document.getElementById('nom'),nm=h1.textContent;let k=0;
   h1.setAttribute('aria-label',nm);
   h1.innerHTML=nm.split(' ').map(w=>`<span class="w" aria-hidden="true">${[...w].map(c=>`<span class="ch"><span style="--d:${k++}">${c}</span></span>`).join('')}</span>`).join(' ');
+ }
+ if(!calm){
   const dialEl=document.querySelector('.dial'),txt=document.querySelector('.hero .txt');
   let raf=0;
   const spinTicks=()=>{raf=0;const y=scrollY;ticks.setAttribute('transform',`rotate(${(y*.08).toFixed(2)} 300 300)`);
@@ -568,6 +570,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
    el.style.setProperty('--i',Math.min(Math.max(sib.indexOf(el),0),6));
    el.classList.add('rv');io.observe(el);
   });
+ }
+ if('IntersectionObserver' in window){
   const fmt=n=>n.toLocaleString('fr-CA');
   const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);
    const el=e.target,n=+el.dataset.n,t0=performance.now(),dur=n>100?1800:1100;
